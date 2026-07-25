@@ -1,0 +1,119 @@
+[
+  {
+    "year": 1956,
+    "sport": "MLB",
+    "headline": "Roberto Clemente Hits MLB's Only Walk-Off Inside-the-Park Grand Slam",
+    "description": "Pittsburgh Pirates outfielder Roberto Clemente launched the only walk-off inside-the-park grand slam in MLB history, giving the Pirates a 9-8 win over the visiting Chicago Cubs at Forbes Field. The play remains one of the rarest moments in baseball history.",
+    "athletes": ["Roberto Clemente"],
+    "teams": ["Pittsburgh Pirates", "Chicago Cubs"],
+    "featured": true
+  },
+  {
+    "year": 2024,
+    "sport": "MLB",
+    "headline": "Dylan Cease No-Hits Washington Nationals",
+    "description": "San Diego Padres pitcher Dylan Cease threw a no-hitter against the Washington Nationals, winning 3-0 at Nationals Park in Washington, D.C. It was one of the most dominant pitching performances of the 2024 season.",
+    "athletes": ["Dylan Cease"],
+    "teams": ["San Diego Padres", "Washington Nationals"],
+    "featured": false
+  },
+  {
+    "year": 1961,
+    "sport": "MLB",
+    "headline": "Roger Maris Slugs Four Home Runs in Doubleheader",
+    "description": "New York Yankees outfielder Roger Maris hit home runs 37, 38, 39, and 40 off four different Chicago White Sox pitchers during a doubleheader sweep at Yankee Stadium. Maris was chasing Babe Ruth's single-season home run record and would finish the year with 61.",
+    "athletes": ["Roger Maris"],
+    "teams": ["New York Yankees", "Chicago White Sox"],
+    "featured": false
+  },
+  {
+    "year": 1978,
+    "sport": "MLB",
+    "headline": "Pete Rose Sets National League Hitting Streak Record at 38 Games",
+    "description": "Pete Rose of the Cincinnati Reds extended his hitting streak to 38 consecutive games, setting a new National League record. Rose's streak captivated the baseball world and remains one of the most celebrated sustained hitting performances in NL history.",
+    "athletes": ["Pete Rose"],
+    "teams": ["Cincinnati Reds"],
+    "featured": false
+  },
+  {
+    "year": 1949,
+    "sport": "MLB",
+    "headline": "Stan Musial Hits for the Cycle in Cardinals Rout",
+    "description": "St. Louis Cardinals legend Stan Musial hit for the cycle — a single, double, triple, and home run in the same game — as the Cardinals defeated the Brooklyn Dodgers 14-1. Musial was in the middle of one of the greatest careers in baseball history.",
+    "athletes": ["Stan Musial"],
+    "teams": ["St. Louis Cardinals", "Brooklyn Dodgers"],
+    "featured": false
+  },
+  {
+    "year": 1941,
+    "sport": "MLB",
+    "headline": "Lefty Grove Wins Career Win No. 300",
+    "description": "41-year-old Boston Red Sox pitcher Lefty Grove claimed his 300th and final MLB career victory, defeating the Cleveland Indians 10-6 at Fenway Park. Grove, one of the most dominant left-handers in baseball history, retired with a 300-141 record.",
+    "athletes": ["Lefty Grove"],
+    "teams": ["Boston Red Sox", "Cleveland Indians"],
+    "featured": false
+  },
+  {
+    "year": 1997,
+    "sport": "NFL",
+    "headline": "Brett Favre Re-Signs with Green Bay Packers for $50 Million",
+    "description": "Quarterback Brett Favre signed a seven-year, $50 million deal to remain with the Green Bay Packers, making him one of the highest-paid players in football at the time. Favre had just led the Packers to a Super Bowl XXXI title and was the reigning league MVP.",
+    "athletes": ["Brett Favre"],
+    "teams": ["Green Bay Packers"],
+    "featured": false
+  },
+  {
+    "year": 1999,
+    "sport": "Cycling",
+    "headline": "Lance Armstrong Wins First Tour de France Title",
+    "description": "Lance Armstrong won the 86th Tour de France, completing one of sport's most remarkable comeback stories after his battle with cancer. Armstrong was later stripped of this and six subsequent Tour titles following a 2012 doping investigation.",
+    "athletes": ["Lance Armstrong"],
+    "teams": [],
+    "featured": false
+  },
+  {
+    "year": 1985,
+    "sport": "Track",
+    "headline": "Steve Cram Sets World Record in the Mile",
+    "description": "English middle-distance runner Steve Cram ran a world record time of 3:46.32 in the mile at Bislett Stadium in Oslo, Norway. The performance cemented Cram's place among the elite middle-distance runners of the 1980s.",
+    "athletes": ["Steve Cram"],
+    "teams": [],
+    "featured": false
+  },
+  {
+    "year": 1990,
+    "sport": "MLB",
+    "headline": "George Brett Hits for the Cycle",
+    "description": "Kansas City Royals first baseman George Brett hit for the cycle, collecting a single, double, triple, and home run in the same game. Brett, a future Hall of Famer, was in his 17th MLB season at the time.",
+    "athletes": ["George Brett"],
+    "teams": ["Kansas City Royals"],
+    "featured": false
+  },
+  {
+    "year": 2004,
+    "sport": "Soccer",
+    "headline": "Brazil Wins Copa América on Penalties Over Argentina",
+    "description": "Brazil defeated Argentina 4-2 on penalties after a 2-2 draw through extra time in the Copa América Final at Estadio Nacional in Lima, Peru. The match was a classic rivalry clash between South America's two giants.",
+    "athletes": [],
+    "teams": ["Brazil", "Argentina"],
+    "featured": false
+  },
+  {
+    "year": 1993,
+    "sport": "Cycling",
+    "headline": "Miguel Induráin Wins Third Straight Tour de France",
+    "description": "Spanish cyclist Miguel Induráin claimed his third consecutive Tour de France title, becoming only the fifth rider in history to win three Tours in a row at that point. Induráin would go on to win five straight Tours from 1991 to 1995.",
+    "athletes": ["Miguel Induráin"],
+    "teams": [],
+    "featured": false
+  },
+  {
+    "year": 2025,
+    "sport": "MLB",
+    "headline": "Nick Kurtz Becomes First Rookie to Hit Four Home Runs in One Game",
+    "description": "Oakland Athletics infielder Nick Kurtz made history by hitting four home runs in a single game during a 15-3 win over the Houston Astros at Daikin Park. Kurtz became the first rookie in MLB history to accomplish the feat.",
+    "athletes": ["Nick Kurtz"],
+    "teams": ["Oakland Athletics", "Houston Astros"],
+    "featured": false
+  }
+]
