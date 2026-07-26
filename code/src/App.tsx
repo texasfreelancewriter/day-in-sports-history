@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import './index.css'
 
 interface SportEvent {
@@ -45,6 +45,7 @@ export default function App() {
   const [events, setEvents] = useState<SportEvent[]>([])
   const [loading, setLoading] = useState(true)
   const [sportFilter, setSportFilter] = useState('All')
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
 
   useEffect(() => {
     setLoading(true)
@@ -60,9 +61,31 @@ export default function App() {
       })
   }, [month, day])
 
-  const sports = ['All', ...Array.from(new Set(events.map(e => e.sport))).sort()]
-  const featured = events.find(e => e.featured)
-  const filtered = events.filter(e => sportFilter === 'All' || e.sport === sportFilter)
+  const [featuredImage, setFeaturedImage] = useState<string | null>(null)
+  const lastFetchedAthlete = useRef<string | null>(null)
+
+  const cutoffYear = new Date().getFullYear() - 50
+  const eligible = events.filter(e => e.year >= cutoffYear)
+  const sports = ['All', ...Array.from(new Set(eligible.map(e => e.sport))).sort()]
+  const featured = eligible.find(e => e.featured)
+
+  useEffect(() => {
+    if (!featured) return
+    const athlete = featured.athletes[0]
+    if (!athlete || athlete === lastFetchedAthlete.current) return
+    lastFetchedAthlete.current = athlete
+    setFeaturedImage(null)
+    const slug = athlete.replace(/\s+/g, '_')
+    fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(slug)}`)
+      .then(r => r.json())
+      .then(data => {
+        if (data.thumbnail?.source) setFeaturedImage(data.thumbnail.source)
+      })
+      .catch(() => {})
+  }, [featured?.athletes[0]])
+  const filtered = eligible
+    .filter(e => sportFilter === 'All' || e.sport === sportFilter)
+    .sort((a, b) => sortDir === 'asc' ? a.year - b.year : b.year - a.year)
   const rest = filtered.filter(e => !e.featured)
 
   const goBack = () => { const [m, d] = prevDay(month, day); setMonth(m); setDay(d) }
@@ -131,30 +154,48 @@ export default function App() {
           </div>
         </div>
 
-        {/* SPORT FILTER */}
-        {sports.length > 2 && (
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginBottom: 28 }}>
-            {sports.map(s => (
-              <button
-                key={s}
-                onClick={() => setSportFilter(s)}
-                style={{
-                  padding: '5px 14px',
-                  borderRadius: 20,
-                  fontSize: 12,
-                  fontWeight: 600,
-                  letterSpacing: '0.05em',
-                  cursor: 'pointer',
-                  border: '1px solid',
-                  background: sportFilter === s ? 'hsl(43,74%,49%)' : 'rgba(202,138,4,0.08)',
-                  color: sportFilter === s ? '#0d1117' : 'hsl(43,74%,60%)',
-                  borderColor: sportFilter === s ? 'hsl(43,74%,49%)' : 'rgba(202,138,4,0.2)',
-                  transition: 'all 0.15s'
-                }}
-              >{s}</button>
-            ))}
+        {/* FILTERS + SORT */}
+        <div style={{ marginBottom: 28 }}>
+          {/* Sport filter pills */}
+          {sports.length > 2 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginBottom: 10 }}>
+              {sports.map(s => (
+                <button
+                  key={s}
+                  onClick={() => setSportFilter(s)}
+                  style={{
+                    padding: '5px 14px',
+                    borderRadius: 20,
+                    fontSize: 12,
+                    fontWeight: 600,
+                    letterSpacing: '0.05em',
+                    cursor: 'pointer',
+                    border: '1px solid',
+                    background: sportFilter === s ? 'hsl(43,74%,49%)' : 'rgba(202,138,4,0.08)',
+                    color: sportFilter === s ? '#0d1117' : 'hsl(43,74%,60%)',
+                    borderColor: sportFilter === s ? 'hsl(43,74%,49%)' : 'rgba(202,138,4,0.2)',
+                    transition: 'all 0.15s'
+                  }}
+                >{s}</button>
+              ))}
+            </div>
+          )}
+          {/* Sort toggle */}
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <button
+              onClick={() => setSortDir(d => d === 'asc' ? 'desc' : 'asc')}
+              style={{
+                display: 'flex', alignItems: 'center', gap: 6,
+                padding: '5px 14px', borderRadius: 20, fontSize: 12,
+                fontWeight: 600, cursor: 'pointer', border: '1px solid rgba(255,255,255,0.1)',
+                background: 'rgba(255,255,255,0.04)', color: '#6b7280',
+                transition: 'all 0.15s'
+              }}
+            >
+              {sortDir === 'asc' ? '↑ Oldest First' : '↓ Newest First'}
+            </button>
           </div>
-        )}
+        </div>
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '80px 0', color: '#4b5563' }}>
@@ -184,36 +225,58 @@ export default function App() {
                   position: 'absolute', top: 0, left: 0, right: 0, height: 3,
                   background: 'linear-gradient(90deg, hsl(43,74%,49%), hsl(43,80%,60%), hsl(43,74%,49%))'
                 }} />
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-                  <span style={{
-                    background: 'hsl(43,74%,49%)', color: '#0d1117',
-                    padding: '2px 10px', borderRadius: 4, fontSize: 11,
-                    fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase'
-                  }}>FEATURED</span>
-                  <span className={`sport-badge ${sportClass(featured.sport)}`}>{featured.sport}</span>
-                  <span style={{ color: '#4b5563', fontSize: 13 }}>•</span>
-                  <span style={{ color: 'hsl(43,74%,49%)', fontWeight: 700, fontSize: 20 }}>{featured.year}</span>
-                </div>
-                <h2 className="font-display" style={{ fontSize: 'clamp(22px, 4vw, 32px)', color: '#e8e4d9', margin: '0 0 12px', lineHeight: 1.1 }}>
-                  {featured.headline}
-                </h2>
-                <p style={{ color: '#9ca3af', lineHeight: 1.65, fontSize: 15, margin: 0 }}>
-                  {featured.description}
-                </p>
-                {(featured.athletes.length > 0 || featured.teams.length > 0) && (
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(202,138,4,0.1)' }}>
-                    {featured.athletes.map((a, i) => (
-                      <span key={i} style={{ background: '#1f2a3c', border: '1px solid rgba(202,138,4,0.15)', borderRadius: 4, padding: '3px 10px', fontSize: 12, color: '#d1d5db' }}>
-                        👤 {a}
-                      </span>
-                    ))}
-                    {featured.teams.map((t, i) => (
-                      <span key={i} style={{ background: '#161c26', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 4, padding: '3px 10px', fontSize: 12, color: '#6b7280' }}>
-                        {t}
-                      </span>
-                    ))}
+                <div style={{ display: 'flex', gap: 20, alignItems: 'flex-start' }}>
+                  {/* Text */}
+                  <div style={{ flex: 1 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                      <span style={{
+                        background: 'hsl(43,74%,49%)', color: '#0d1117',
+                        padding: '2px 10px', borderRadius: 4, fontSize: 11,
+                        fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase'
+                      }}>FEATURED</span>
+                      <span className={`sport-badge ${sportClass(featured.sport)}`}>{featured.sport}</span>
+                      <span style={{ color: '#4b5563', fontSize: 13 }}>•</span>
+                      <span style={{ color: 'hsl(43,74%,49%)', fontWeight: 700, fontSize: 20 }}>{featured.year}</span>
+                    </div>
+                    <h2 className="font-display" style={{ fontSize: 'clamp(22px, 4vw, 32px)', color: '#e8e4d9', margin: '0 0 12px', lineHeight: 1.1 }}>
+                      {featured.headline}
+                    </h2>
+                    <p style={{ color: '#9ca3af', lineHeight: 1.65, fontSize: 15, margin: 0 }}>
+                      {featured.description}
+                    </p>
+                    {(featured.athletes.length > 0 || featured.teams.length > 0) && (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 16, paddingTop: 14, borderTop: '1px solid rgba(202,138,4,0.1)' }}>
+                        {featured.athletes.map((a, i) => (
+                          <span key={i} style={{ background: '#1f2a3c', border: '1px solid rgba(202,138,4,0.15)', borderRadius: 4, padding: '3px 10px', fontSize: 12, color: '#d1d5db' }}>
+                            👤 {a}
+                          </span>
+                        ))}
+                        {featured.teams.map((t, i) => (
+                          <span key={i} style={{ background: '#161c26', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 4, padding: '3px 10px', fontSize: 12, color: '#6b7280' }}>
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                )}
+                  {/* Wikipedia photo */}
+                  {featuredImage && (
+                    <div style={{ flexShrink: 0, textAlign: 'center' }}>
+                      <img
+                        src={featuredImage}
+                        alt={featured.athletes[0]}
+                        style={{
+                          width: 110, height: 140,
+                          objectFit: 'cover', objectPosition: 'top',
+                          borderRadius: 8,
+                          border: '2px solid rgba(202,138,4,0.35)',
+                          display: 'block'
+                        }}
+                      />
+                      <p style={{ fontSize: 9, color: '#374151', marginTop: 4 }}>via Wikipedia</p>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
 

@@ -6,7 +6,7 @@
     "description": "Pittsburgh Pirates outfielder Roberto Clemente launched the only walk-off inside-the-park grand slam in MLB history, giving the Pirates a 9-8 win over the visiting Chicago Cubs at Forbes Field. The play remains one of the rarest moments in baseball history.",
     "athletes": ["Roberto Clemente"],
     "teams": ["Pittsburgh Pirates", "Chicago Cubs"],
-    "featured": true
+    "featured": false
   },
   {
     "year": 2024,
@@ -33,7 +33,7 @@
     "description": "Pete Rose of the Cincinnati Reds extended his hitting streak to 38 consecutive games, setting a new National League record. Rose's streak captivated the baseball world and remains one of the most celebrated sustained hitting performances in NL history.",
     "athletes": ["Pete Rose"],
     "teams": ["Cincinnati Reds"],
-    "featured": false
+    "featured": true
   },
   {
     "year": 1949,
