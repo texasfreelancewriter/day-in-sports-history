@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import './index.css'
 
+const FLASHBACK_API = 'https://sports-flashback-api.texasfreelancewriter.workers.dev'
+
 interface SportEvent {
   year: number
   sport: string
@@ -9,6 +11,15 @@ interface SportEvent {
   athletes: string[]
   teams: string[]
   featured?: boolean
+}
+
+interface FlashbackAthlete {
+  event_index: number
+  slug: string
+  name: string
+  sport: string
+  team: string
+  photo_url: string
 }
 
 const MONTH_NAMES = [
@@ -46,6 +57,7 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [sportFilter, setSportFilter] = useState('All')
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
+  const [flashbackAthletes, setFlashbackAthletes] = useState<FlashbackAthlete[]>([])
 
   useEffect(() => {
     setLoading(true)
@@ -59,6 +71,14 @@ export default function App() {
         setEvents([])
         setLoading(false)
       })
+  }, [month, day])
+
+  useEffect(() => {
+    const dateKey = padDate(month, day)
+    fetch(`${FLASHBACK_API}/api/public/day/${dateKey}/athletes`)
+      .then(r => r.json())
+      .then((data: FlashbackAthlete[]) => setFlashbackAthletes(data))
+      .catch(() => setFlashbackAthletes([]))
   }, [month, day])
 
   const [featuredImage, setFeaturedImage] = useState<string | null>(null)
@@ -109,6 +129,7 @@ export default function App() {
             </span>
           </div>
           <div style={{ display: 'flex', gap: 20 }}>
+            <a href="https://sportsflashback.com" style={{ color: '#c9a84c', fontSize: 14, fontWeight: 700, textDecoration: 'none' }}>Sports Flashback →</a>
             <a href="#" style={{ color: '#9ca3af', fontSize: 14, textDecoration: 'none' }}>About</a>
           </div>
         </div>
@@ -277,6 +298,48 @@ export default function App() {
                     </div>
                   )}
                 </div>
+              </div>
+            )}
+
+            {/* SPORTS FLASHBACK PANEL */}
+            {flashbackAthletes.length > 0 && (
+              <div style={{
+                background: 'linear-gradient(135deg, #1a1f2e 0%, #0f1520 100%)',
+                border: '1px solid rgba(201,168,76,0.35)',
+                borderRadius: 12,
+                padding: '20px 24px',
+                marginBottom: 24
+              }}>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.15em', color: '#c9a84c', textTransform: 'uppercase', marginBottom: 14 }}>
+                  🎙️ Athletes on Sports Flashback — hear from them directly
+                </div>
+                {flashbackAthletes.map(a => (
+                  <a
+                    key={a.slug}
+                    href={`https://sportsflashback.com/athlete/${a.slug}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 0', borderBottom: '1px solid rgba(255,255,255,0.06)', textDecoration: 'none', transition: 'opacity 0.15s' }}
+                    onMouseEnter={e => (e.currentTarget.style.opacity = '0.75')}
+                    onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
+                  >
+                    <div style={{
+                      width: 44, height: 44, borderRadius: '50%',
+                      border: '2px solid #c9a84c', background: '#1e3a5f',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      fontSize: 20, flexShrink: 0, overflow: 'hidden'
+                    }}>
+                      {a.photo_url
+                        ? <img src={a.photo_url} alt={a.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                        : '🏆'
+                      }
+                    </div>
+                    <div>
+                      <div style={{ fontSize: 15, fontWeight: 700, color: '#e8e4d9' }}>{a.name}</div>
+                      <div style={{ fontSize: 12, color: '#9ca3af' }}>{a.team} · {a.sport} · Watch their message →</div>
+                    </div>
+                  </a>
+                ))}
               </div>
             )}
 
